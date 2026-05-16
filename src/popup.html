@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>晖哥的晖</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 240px; min-height: 140px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: rgba(12, 14, 18, 0.35);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  color: rgba(255,255,255,0.85);
+  padding: 10px 12px 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 18px;
+}
+.header {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+}
+.header .icon {
+  width: 24px; height: 24px; border-radius: 8px;
+  background: linear-gradient(135deg, #1677ff, #4096ff);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 12px;
+}
+.header h1 { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); }
+.header .version { font-size: 8px; color: rgba(255,255,255,0.25); margin-top: 0; }
+
+/* ===== Toggle 容器 ===== */
+.toggle-group { display: flex; flex-direction: column; gap: 6px; }
+
+.toggle-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.2s, border-color 0.2s;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-item:hover { background: rgba(255,255,255,0.07); }
+.toggle-item.active {
+  border-color: rgba(22,119,255,0.3);
+  background: rgba(22,119,255,0.06);
+}
+
+.toggle-item .info { display: flex; flex-direction: column; gap: 0; }
+.toggle-item .label {
+  font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.88);
+}
+.toggle-item .desc {
+  font-size: 8px; color: rgba(255,255,255,0.25);
+}
+
+/* ===== iOS 式滑动开关 ===== */
+.toggle-switch {
+  position: relative; flex-shrink: 0;
+  width: 34px; height: 20px;
+  cursor: pointer;
+}
+.toggle-switch input { display: none; }
+.toggle-switch .track {
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  transition: background 0.25s;
+}
+.toggle-switch .thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s cubic-bezier(0.4, 0.0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+.toggle-switch input:checked + .track {
+  background: #1677ff;
+}
+.toggle-switch input:checked + .track .thumb {
+  transform: translateX(14px);
+}
+
+/* ===== 状态栏 ===== */
+.status-bar {
+  margin-top: 8px; padding: 5px 8px; border-radius: 10px;
+  font-size: 9px; line-height: 1.3;
+  background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.4);
+  display: none;
+}
+.status-bar.active { display: block; }
+.status-bar.loading { background: rgba(22,119,255,0.08); color: #4096ff; }
+.status-bar.success { background: rgba(82,196,26,0.08); color: #73d13d; }
+.status-bar.error { background: rgba(255,77,79,0.08); color: #ff7875; }
+.status-bar .stat { display: flex; justify-content: space-between; margin: 1px 0; font-size: 8px; }
+
+.spinner {
+  display: inline-block; width: 9px; height: 9px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-top-color: #4096ff; border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle; margin-right: 3px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.shortcut-hint {
+  margin-top: 6px; padding: 4px 6px;
+  background: rgba(255,255,255,0.02); border-radius: 8px;
+  font-size: 8px; color: rgba(255,255,255,0.2); text-align: center; line-height: 1.5;
+}
+.shortcut-hint .k {
+  background: rgba(255,255,255,0.06); padding: 0 3px; border-radius: 3px;
+  color: rgba(255,255,255,0.35); font-weight: 500;
+}
+.footer {
+  margin-top: 6px; font-size: 8px; color: rgba(255,255,255,0.12); text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="icon">晖</div>
+  <div><h1>晖哥的晖</h1><div class="version">v1.0.0</div></div>
+</div>
+
+<div class="toggle-group">
+  <div class="toggle-item" data-mode="zhijiao" id="itemZhijiao">
+    <div class="info">
+      <span class="label">📘 职教答题</span>
+      <span class="desc">职业教育考试平台</span>
+    </div>
+    <label class="toggle-switch" id="switchZhijiao">
+      <input type="checkbox" id="togZhijiao" checked>
+      <div class="track"><div class="thumb"></div></div>
+    </label>
+  </div>
+
+  <div class="toggle-item" data-mode="juwang" id="itemJuwang">
+    <div class="info">
+      <span class="label">🖥 局网答题</span>
+      <span class="desc">局域网考试系统</span>
+    </div>
+    <label class="toggle-switch" id="switchJuwang">
+      <input type="checkbox" id="togJuwang">
+      <div class="track"><div class="thumb"></div></div>
+    </label>
+  </div>
+</div>
+
+<div class="status-bar" id="statusBar">
+  <div id="statusMessage"></div>
+  <div id="statusDetails"></div>
+</div>
+
+<div class="shortcut-hint">
+  在考试页面按：<span class="k">-</span> 获取源码 <span class="k">+</span> 自动答题
+</div>
+<div class="footer">需要先打开考试页面 · 当前模式自动保存</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

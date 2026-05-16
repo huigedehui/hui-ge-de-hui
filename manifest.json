@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "晖哥的晖",
+  "version": "1.0.0",
+  "description": "答题辅助 — 局网考试/职教考试 自动匹配答案并点击",
+  "author": "晖哥",
+  "icons": {
+    "128": "assets/icon.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "128": "assets/icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
